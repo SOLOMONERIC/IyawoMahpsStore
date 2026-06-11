@@ -1,0 +1,13 @@
+var R=require("../../chunks/ssr/[turbopack]_runtime.js")("server/app/success/page.js")
+R.c("server/chunks/ssr/[root-of-the-server]__0q_0guu._.js")
+R.c("server/chunks/ssr/13~h_next_dist_esm_build_templates_app-page_13cl2as.js")
+R.c("server/chunks/ssr/[root-of-the-server]__0uyxjc7._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__0edks3v._.js")
+R.c("server/chunks/ssr/Downloads_glamstore_glamstore_05yjq6l._.js")
+R.c("server/chunks/ssr/13~h_next_dist_client_components_0w55wv8._.js")
+R.c("server/chunks/ssr/13~h_next_dist_client_components_builtin_forbidden_060mfqw.js")
+R.c("server/chunks/ssr/13~h_next_dist_client_components_builtin_unauthorized_0-xsxsu.js")
+R.c("server/chunks/ssr/13~h_next_dist_client_components_builtin_global-error_0wdi1b5.js")
+R.c("server/chunks/ssr/0ipn_glamstore_glamstore__next-internal_server_app_success_page_actions_0x_jar-.js")
+R.m(88432)
+module.exports=R.m(88432).exports
