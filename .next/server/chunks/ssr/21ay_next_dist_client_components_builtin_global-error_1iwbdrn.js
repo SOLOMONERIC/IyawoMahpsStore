@@ -1,3 +1,0 @@
-module.exports=[96131,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(16980);a.n(d("[project]/Downloads/glamstore/glamstore/node_modules/next/dist/client/components/builtin/global-error.js <module evaluation>"))},56217,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(16980);a.n(d("[project]/Downloads/glamstore/glamstore/node_modules/next/dist/client/components/builtin/global-error.js"))},56723,a=>{"use strict";a.i(96131);var b=a.i(56217);a.n(b)},2650,a=>{a.n(a.i(56723))}];
-
-//# sourceMappingURL=21ay_next_dist_client_components_builtin_global-error_1iwbdrn.js.map

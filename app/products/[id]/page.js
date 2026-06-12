@@ -1,16 +1,9 @@
+/* eslint-disable react/prop-types */
 "use client";
-import { notFound } from "next/navigation";
 import { getProductById, products, formatPrice } from "@/data/products";
 import Image from "next/image";
 import { useCartStore } from "@/lib/cart-store";
-import {
-  ShoppingBag,
-  Check,
-  ArrowLeft,
-  Shield,
-  Truck,
-  RefreshCw,
-} from "lucide-react";
+import { ShoppingBag, Check, Shield, Truck, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
@@ -23,13 +16,24 @@ const badgeClass = {
   Sale: "badge badge-sale",
 };
 
+// eslint-disable-next-line react/prop-types
 export default function ProductPage({ params }) {
-  const product = getProductById(params.id);
-  if (!product) notFound();
-
+  const { id } = params;
   const [activeImage, setActiveImage] = useState(0);
   const [added, setAdded] = useState(false);
   const addItem = useCartStore((s) => s.addItem);
+  const product = getProductById(id);
+
+  if (!product) {
+    return (
+      <div className="py-40 text-center text-mist/40">
+        <p className="text-xl font-semibold">Product not found.</p>
+        <p className="mt-2 text-sm">
+          Please check the product link and try again.
+        </p>
+      </div>
+    );
+  }
 
   const related = products
     .filter((p) => p.category === product.category && p.id !== product.id)
@@ -41,6 +45,18 @@ export default function ProductPage({ params }) {
     toast.success(`${product.name} added to bag`, { icon: "✦" });
     setTimeout(() => setAdded(false), 2200);
   };
+
+  const isOutOfStock = !product.inStock;
+  let addButtonLabel = "Add to Bag";
+  if (added) {
+    addButtonLabel = "Added to Bag!";
+  } else if (isOutOfStock) {
+    addButtonLabel = "Out of Stock";
+  }
+
+  const addButtonClassName = `btn-gold w-full flex items-center justify-center gap-3 mb-4 ${
+    isOutOfStock ? "opacity-40 cursor-not-allowed" : ""
+  }`;
 
   const allImages = product.images?.length ? product.images : [product.image];
 
@@ -87,7 +103,7 @@ export default function ProductPage({ params }) {
             <div className="flex gap-3">
               {allImages.map((img, i) => (
                 <button
-                  key={i}
+                  key={`${img}-${i}`}
                   onClick={() => setActiveImage(i)}
                   className={`relative w-20 aspect-square overflow-hidden rounded-sm border-2 transition-all ${
                     activeImage === i
@@ -157,16 +173,10 @@ export default function ProductPage({ params }) {
           <button
             onClick={handleAdd}
             disabled={!product.inStock || added}
-            className={`btn-gold w-full flex items-center justify-center gap-3 mb-4 ${!product.inStock ? "opacity-40 cursor-not-allowed" : ""}`}
+            className={addButtonClassName}
           >
             {added ? <Check size={16} /> : <ShoppingBag size={16} />}
-            <span>
-              {added
-                ? "Added to Bag!"
-                : product.inStock
-                  ? "Add to Bag"
-                  : "Out of Stock"}
-            </span>
+            <span>{addButtonLabel}</span>
           </button>
 
           {/* Trust badges */}
