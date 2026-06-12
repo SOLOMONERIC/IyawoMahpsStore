@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable react/prop-types */
 
 import { useEffect, useRef, useState } from "react";
 
@@ -37,22 +38,26 @@ export default function CounterAnimation({
     if (!isVisible) return;
 
     let startTime;
-    const animationFrame = requestAnimationFrame(function animate(currentTime) {
+    let rafId;
+
+    const animate = (currentTime) => {
       if (!startTime) startTime = currentTime;
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / (duration * 1000), 1);
 
       // Parse end value to extract number
-      const endValue = parseInt(end.toString().replace(/\D/g, ""));
+      const endValue = Number.parseInt(end.toString().replace(/\D/g, ""), 10);
       const currentCount = Math.floor(endValue * progress);
       setCount(currentCount);
 
       if (progress < 1) {
-        requestAnimationFrame(animate);
+        rafId = requestAnimationFrame(animate);
       }
-    });
+    };
 
-    return () => cancelAnimationFrame(animationFrame);
+    rafId = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(rafId);
   }, [isVisible, end, duration]);
 
   // Format the value with the suffix (+ or K, etc.)
@@ -62,10 +67,7 @@ export default function CounterAnimation({
   };
 
   return (
-    <div
-      ref={ref}
-      className={`text-center ${className}`}
-    >
+    <div ref={ref} className={`text-center ${className}`}>
       <div className="font-display text-4xl font-light mb-2 tracking-wider">
         <span className="relative">
           <span

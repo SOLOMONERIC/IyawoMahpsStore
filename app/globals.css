@@ -49,11 +49,23 @@ body {
   color: var(--color-textPrimary);
   font-family: var(--font-dm-sans);
   overflow-x: hidden;
-  cursor: none;
   transition:
     background-color 0.4s ease,
     color 0.4s ease;
   -webkit-overflow-scrolling: touch;
+}
+
+/* Only hide the native cursor on devices with a fine pointer (desktop).
+   This prevents hiding the native touch cursor on mobile where our JS
+   custom cursor doesn't run. */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  .btn-gold,
+  .btn-outline {
+    cursor: none;
+  }
 }
 
 /* Custom Cursor */

@@ -20,24 +20,39 @@ export default function CartPage() {
 
   const subtotal = items.reduce((s, i) => s + i.price * i.quantity, 0);
   const itemCount = items.reduce((s, i) => s + i.quantity, 0);
+  const itemCountLabel = itemCount === 1 ? "item" : "items";
+
+  const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState("");
+
+  const validateEmail = (value) => {
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return pattern.test(value);
+  };
 
   const handleCheckout = async () => {
     if (!items.length) return;
+    if (!validateEmail(email)) {
+      setEmailError("Please enter a valid email address.");
+      return;
+    }
+
     setLoading(true);
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify({ items, customerEmail: email }),
       });
       const data = await res.json();
       if (data.url) {
         clearCart();
-        window.location.href = data.url;
+        globalThis.location.href = data.url;
       } else {
         toast.error(data.error || "Checkout failed. Please try again.");
       }
-    } catch {
+    } catch (err) {
+      console.error("Checkout flow error:", err);
       toast.error("Something went wrong.");
     } finally {
       setLoading(false);
@@ -47,9 +62,7 @@ export default function CartPage() {
   if (items.length === 0) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-6 py-40">
-        <div
-          className="text-center"
-        >
+        <div className="text-center">
           <ShoppingBag
             size={56}
             strokeWidth={0.8}
@@ -71,8 +84,7 @@ export default function CartPage() {
 
   return (
     <div className="pt-28 pb-24 px-6 max-w-6xl mx-auto">
-      <div
-      >
+      <div>
         {/* Header */}
         <div className="flex items-center justify-between mb-12">
           <div>
@@ -80,7 +92,7 @@ export default function CartPage() {
               Your Bag
             </h1>
             <p className="text-mist/50 text-sm mt-1">
-              {itemCount} item{itemCount !== 1 ? "s" : ""}
+              {itemCount} {itemCountLabel}
             </p>
           </div>
           <Link
@@ -173,7 +185,7 @@ export default function CartPage() {
               <div className="space-y-3 mb-6 text-sm">
                 <div className="flex justify-between text-mist/60">
                   <span>
-                    Subtotal ({itemCount} item{itemCount !== 1 ? "s" : ""})
+                    Subtotal ({itemCount} item{itemCount === 1 ? "" : "s"})
                   </span>
                   <span>{formatPrice(subtotal)}</span>
                 </div>
@@ -181,6 +193,29 @@ export default function CartPage() {
                   <span>Shipping</span>
                   <span className="text-gold/70">Calculated at checkout</span>
                 </div>
+              </div>
+              <div className="space-y-3 mb-6">
+                <label
+                  htmlFor="checkout-email"
+                  className="block text-sm text-mist/60"
+                >
+                  Email for order confirmation
+                </label>
+                <input
+                  id="checkout-email"
+                  type="email"
+                  value={email}
+                  onChange={(event) => {
+                    setEmail(event.target.value);
+                    setEmailError("");
+                  }}
+                  className="w-full rounded border border-white/10 bg-charcoal/80 px-4 py-3 text-sm text-cream outline-none transition focus:border-gold"
+                  placeholder="you@example.com"
+                  aria-invalid={Boolean(emailError)}
+                />
+                {emailError && (
+                  <p className="text-xs text-rose-deep mt-1">{emailError}</p>
+                )}
               </div>
               <div className="border-t border-white/8 pt-4 mb-6 flex justify-between items-center">
                 <span className="text-xs uppercase tracking-[0.15em] text-mist/60">
@@ -203,7 +238,7 @@ export default function CartPage() {
                 {!loading && <ArrowRight size={14} />}
               </button>
               <p className="text-[10px] text-center text-mist/30 uppercase tracking-[0.12em]">
-                Secured by Stripe · SSL Encrypted
+                Secured by Paystack · SSL Encrypted
               </p>
             </div>
           </div>

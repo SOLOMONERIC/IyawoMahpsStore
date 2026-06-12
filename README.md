@@ -20,16 +20,16 @@ cp .env.example .env.local
 
 Then open `.env.local` and fill in your values:
 
-| Variable                             | Where to get it                                                      |
-| ------------------------------------ | -------------------------------------------------------------------- |
-| `STRIPE_SECRET_KEY`                  | [Stripe Dashboard → API Keys](https://dashboard.stripe.com/apikeys)  |
-| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Same page as above                                                   |
-| `STRIPE_WEBHOOK_SECRET`              | [Stripe Dashboard → Webhooks](https://dashboard.stripe.com/webhooks) |
-| `NEXT_PUBLIC_SITE_URL`               | Your deployed URL (e.g. `https://velourbeauty.com`)                  |
-| `NEXT_PUBLIC_STORE_NAME`             | Your store name                                                      |
-| `NEXT_PUBLIC_STORE_EMAIL`            | Your contact email                                                   |
-| `NEXT_PUBLIC_STORE_PHONE`            | Your phone number                                                    |
-| `NEXT_PUBLIC_STORE_ADDRESS`          | Your address                                                         |
+| Variable                    | Where to get it                                                                      |
+| --------------------------- | ------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_SITE_URL`      | Your deployed URL (e.g. `https://velourbeauty.com`)                                  |
+| `NEXT_PUBLIC_STORE_NAME`    | Your store name                                                                      |
+| `NEXT_PUBLIC_STORE_EMAIL`   | Your contact email                                                                   |
+| `NEXT_PUBLIC_STORE_PHONE`   | Your phone number                                                                    |
+| `NEXT_PUBLIC_STORE_ADDRESS` | Your address                                                                         |
+| `NEXT_PUBLIC_CURRENCY_CODE` | Currency code used by Paystack (`NGN`, `USD`, `EUR`, etc.)                           |
+| `PAYSTACK_SECRET_KEY`       | [Paystack Dashboard → API Keys](https://dashboard.paystack.com/#/settings/developer) |
+| `PAYSTACK_WEBHOOK_SECRET`   | [Paystack Dashboard → Webhooks](https://dashboard.paystack.com/settings/webhooks)    |
 
 ### 3. Run the development server
 
@@ -92,8 +92,9 @@ Webhooks are optional for basic checkout flow. To enable them:
 ### Going live
 
 1. Switch to your **live** Paystack keys in `.env.local` (keys starting with `pk_live_` and `sk_live_`)
-2. Test the checkout flow in production
-3. Optionally set up webhooks for automated order processing
+2. Set `NEXT_PUBLIC_SITE_URL` to your production domain
+3. Verify the webhook endpoint and secret in Paystack, if you enable webhooks
+4. Test the checkout flow in production
 
 ---
 
@@ -110,14 +111,16 @@ Then add all your `.env.local` variables in the Vercel dashboard under **Project
 
 ## 💰 Currency
 
-To change currency, update these two lines in `data/products.js`:
+This storefront now reads currency settings from environment variables.
 
-```js
-export const CURRENCY_SYMBOL = "₦"; // Change to "$", "£", "€", etc.
-export const CURRENCY_CODE = "NGN"; // Change to "USD", "GBP", "EUR", etc.
+Add or update these values in `.env.local`:
+
+```env
+NEXT_PUBLIC_CURRENCY_SYMBOL=₦
+NEXT_PUBLIC_CURRENCY_CODE=NGN
 ```
 
-Also update the `currency` field in `app/api/checkout/route.js`.
+Keep your product prices numeric in `data/products.js`. The symbol and currency code are configured at runtime.
 
 ---
 

@@ -8,8 +8,14 @@ export async function GET(req) {
     return NextResponse.json({ error: "Missing reference" }, { status: 400 });
   }
 
+  if (!process.env.PAYSTACK_SECRET_KEY) {
+    return NextResponse.json(
+      { error: "Payment integration not configured" },
+      { status: 500 },
+    );
+  }
+
   try {
-    // Verify payment with Paystack
     const paystackRes = await fetch(
       `https://api.paystack.co/transaction/verify/${reference}`,
       {
@@ -20,6 +26,8 @@ export async function GET(req) {
     );
 
     if (!paystackRes.ok) {
+      const error = await paystackRes.json().catch(() => null);
+      console.error("Paystack verify error:", error);
       return NextResponse.json(
         { error: "Failed to verify payment" },
         { status: 400 },
@@ -35,7 +43,33 @@ export async function GET(req) {
       );
     }
 
-    // Return transaction data (Paystack format)
+    const customer = data.data.customer || {};
+    const createdAt =
+      Number(data.data.created_at) || Date.parse(data.data.created_at);
+    const createdAtMillis = createdAt > 1e12 ? createdAt : createdAt * 1000;
+    const createdSeconds =
+      createdAt > 0
+        ? Math.floor(createdAtMillis / 1000)
+        : Math.floor(Date.now() / 1000);
+    const lineItems = (data.data.metadata?.items || []).map((item) => ({
+      id: item.id,
+      quantity: item.quantity,
+      description: item.name,
+      price: {
+        unit_amount: Math.round(item.price * 100),
+        product: {
+          name: item.name,
+          description: item.brand,
+          metadata: {
+            productId: item.id,
+            brand: item.brand,
+            shade: item.shade,
+            volume: item.volume,
+          },
+        },
+      },
+    }));
+
     return NextResponse.json({
       session: {
         id: data.data.reference,
@@ -43,33 +77,18 @@ export async function GET(req) {
         amount_total: data.data.amount,
         amount_subtotal: data.data.amount,
         currency: data.data.currency,
-        created: Math.floor(data.data.created_at / 1000), // Convert to Unix timestamp
+        created: createdSeconds,
         customer_details: {
-          name:
-            data.data.customer.first_name + " " + data.data.customer.last_name,
-          email: data.data.customer.email,
-          phone: data.data.customer.phone || null,
-          address: null, // Paystack doesn't collect address by default
+          name: [customer.first_name, customer.last_name]
+            .filter(Boolean)
+            .join(" ")
+            .trim(),
+          email: customer.email,
+          phone: customer.phone || null,
+          address: null,
         },
         line_items: {
-          data: (data.data.metadata?.items || []).map((item) => ({
-            id: item.id,
-            quantity: item.quantity,
-            description: item.name,
-            price: {
-              unit_amount: Math.round(item.price * 100),
-              product: {
-                name: item.name,
-                description: item.brand,
-                metadata: {
-                  productId: item.id,
-                  brand: item.brand,
-                  shade: item.shade,
-                  volume: item.volume,
-                },
-              },
-            },
-          })),
+          data: lineItems,
         },
         total_details: {
           amount_discount: 0,
@@ -79,6 +98,6 @@ export async function GET(req) {
     });
   } catch (err) {
     console.error("Session verification error:", err);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json({ error: "Order lookup failed" }, { status: 500 });
   }
 }

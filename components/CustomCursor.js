@@ -9,7 +9,7 @@ export default function CustomCursor() {
   const raf = useRef(null);
 
   useEffect(() => {
-    const isMobile = window.matchMedia("(pointer: coarse)").matches;
+    const isMobile = globalThis.matchMedia("(pointer: coarse)").matches;
     if (isMobile) return;
 
     let lastMouseTime = 0;
@@ -33,18 +33,26 @@ export default function CustomCursor() {
       raf.current = requestAnimationFrame(animateOutline);
     };
 
-    const addHover = () => outlineRef.current?.classList.add("hovering");
-    const removeHover = () => outlineRef.current?.classList.remove("hovering");
+    // Use event delegation (pointerover/pointerout) to avoid adding listeners
+    // to every single anchor/button and to prevent leaked listeners.
+    const onPointerOver = (e) => {
+      const el = e.target?.closest?.("a, button, [data-cursor]");
+      if (el) outlineRef.current?.classList.add("hovering");
+    };
+    const onPointerOut = (e) => {
+      const el = e.target?.closest?.("a, button, [data-cursor]");
+      if (el) outlineRef.current?.classList.remove("hovering");
+    };
 
-    window.addEventListener("mousemove", moveDot);
-    document.querySelectorAll("a, button, [data-cursor]").forEach((el) => {
-      el.addEventListener("mouseenter", addHover);
-      el.addEventListener("mouseleave", removeHover);
-    });
+    globalThis.addEventListener("mousemove", moveDot);
+    document.addEventListener("pointerover", onPointerOver);
+    document.addEventListener("pointerout", onPointerOut);
 
     raf.current = requestAnimationFrame(animateOutline);
     return () => {
-      window.removeEventListener("mousemove", moveDot);
+      globalThis.removeEventListener("mousemove", moveDot);
+      document.removeEventListener("pointerover", onPointerOver);
+      document.removeEventListener("pointerout", onPointerOut);
       cancelAnimationFrame(raf.current);
     };
   }, []);

@@ -1,13 +1,11 @@
 "use client";
-import { useEffect, useState, useRef } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
-import { CheckCircle, Download, ArrowLeft, Printer } from "lucide-react";
+import { Suspense, useEffect, useState, useRef } from "react";
+import { useSearchParams } from "next/navigation";
+import { CheckCircle, ArrowLeft, Printer } from "lucide-react";
 import Link from "next/link";
-import { Suspense } from "react";
 
 function InvoicePage() {
   const searchParams = useSearchParams();
-  const router = useRouter();
   const reference = searchParams.get("reference");
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -38,7 +36,7 @@ function InvoicePage() {
       .finally(() => setLoading(false));
   }, [reference]);
 
-  const handlePrint = () => window.print();
+  const handlePrint = () => globalThis.print();
 
   if (loading) {
     return (
@@ -185,8 +183,9 @@ function InvoicePage() {
                 const prod = item.price?.product;
                 const unitAmt = item.price?.unit_amount / 100;
                 const lineTotal = unitAmt * item.quantity;
+                const itemKey = item.id || `${item.description}-${i}`;
                 return (
-                  <tr key={i} className="py-3">
+                  <tr key={itemKey} className="py-3">
                     <td className="py-4">
                       <p className="text-sm text-cream font-medium">
                         {prod?.name || item.description}
@@ -288,7 +287,7 @@ function InvoicePage() {
       </div>
 
       <p className="text-center text-xs text-mist/30 mt-6 no-print">
-        A confirmation email has been sent to {customer?.email}
+        Order details are shown above. Please keep this page for your records.
       </p>
     </div>
   );

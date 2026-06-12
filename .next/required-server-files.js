@@ -320,6 +320,7 @@ self.__SERVER_FILES_MANIFEST={
   "appDir": "C:\\Users\\SOLOMON ERIC\\Downloads\\glamstore\\glamstore",
   "relativeAppDir": "Downloads\\glamstore\\glamstore",
   "files": [
+    ".next\\package.json",
     ".next\\routes-manifest.json",
     ".next\\server\\pages-manifest.json",
     ".next\\build-manifest.json",

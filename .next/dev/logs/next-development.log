@@ -1,8 +1,20 @@
-{"timestamp":"00:00:03.301","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:01:03.286","source":"Server","level":"WARN","message":"⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using \"http://localhost:3000\". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase"}
-{"timestamp":"00:01:05.493","source":"Browser","level":"INFO","message":"%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"}
-{"timestamp":"00:01:05.881","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1541643600914-78b084683702?w=600&q=80\" 404"}
-{"timestamp":"00:01:06.303","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1586495777744-4e6232bf2864?w=600&q=80\" 404"}
-{"timestamp":"00:01:19.363","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1541643600914-78b084683702?w=600&q=80\" 404"}
-{"timestamp":"00:01:19.367","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1586495777744-4e6232bf2864?w=600&q=80\" 404"}
-{"timestamp":"00:01:19.585","source":"Browser","level":"INFO","message":"%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"}
+{"timestamp":"00:00:03.063","source":"Server","level":"WARN","message":"⚠ The \"middleware\" file convention is deprecated. Please use \"proxy\" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy"}
+{"timestamp":"00:00:03.428","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:13.138","source":"Server","level":"LOG","message":"○ Compiling / ..."}
+{"timestamp":"00:00:17.148","source":"Server","level":"WARN","message":"⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using \"http://localhost:3000\". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase"}
+{"timestamp":"00:00:20.990","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1541643600914-78b084683702?w=600&q=80\" 404"}
+{"timestamp":"00:00:21.096","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1586495777744-4e6232bf2864?w=600&q=80\" 404"}
+{"timestamp":"00:00:31.262","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1541643600914-78b084683702?w=600&q=80\" 404"}
+{"timestamp":"00:00:31.276","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1586495777744-4e6232bf2864?w=600&q=80\" 404"}
+{"timestamp":"00:00:52.099","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1541643600914-78b084683702?w=600&q=80\" 404"}
+{"timestamp":"00:00:52.120","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1586495777744-4e6232bf2864?w=600&q=80\" 404"}
+{"timestamp":"00:00:52.665","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1583467875263-d9e42e1a3765?w=600&q=80\" 404"}
+{"timestamp":"00:00:53.171","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1512207521280-a40ab4bef2b6?w=600&q=80\" 404"}
+{"timestamp":"00:00:57.864","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1541643600914-78b084683702?w=600&q=80\" 404"}
+{"timestamp":"00:00:57.901","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1586495777744-4e6232bf2864?w=600&q=80\" 404"}
+{"timestamp":"00:00:57.916","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1583467875263-d9e42e1a3765?w=600&q=80\" 404"}
+{"timestamp":"00:00:57.948","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1512207521280-a40ab4bef2b6?w=600&q=80\" 404"}
+{"timestamp":"00:01:00.915","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1631214499049-5c5fb6c45a71?w=600&q=80\" 404"}
+{"timestamp":"00:02:36.638","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1541643600914-78b084683702?w=600&q=80\" 404"}
+{"timestamp":"00:02:36.994","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1583467875263-d9e42e1a3765?w=600&q=80\" 404"}
+{"timestamp":"00:02:37.384","source":"Server","level":"ERROR","message":"⨯ \"upstream image response failed for\" \"https://images.unsplash.com/photo-1586495777744-4e6232bf2864?w=600&q=80\" 404"}
